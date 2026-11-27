@@ -1,0 +1,12 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/aes_e2m",
+    "--junitxml=results/aes-e2m/2026-11-26-initial/aes.xml"
+  ],
+  "started_utc": "2026-11-27T01:58:04.817656+00:00",
+  "elapsed_s": 1.4174126600000818,
+  "exit_code": 0
+}

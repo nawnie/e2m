@@ -1,0 +1,22 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "e2m.score",
+    "--tasks",
+    "tasks/starter.jsonl",
+    "--candidates",
+    "tasks/gcc-O2-cands.jsonl",
+    "--baseline",
+    "O2",
+    "--k",
+    "1",
+    "--out-json",
+    "results/aes-e2m/2026-11-26-initial/starter-score.json",
+    "--out-md",
+    "results/aes-e2m/2026-11-26-initial/starter-score.md"
+  ],
+  "started_utc": "2026-11-27T01:58:03.394165+00:00",
+  "elapsed_s": 1.4230004010000812,
+  "exit_code": 0
+}

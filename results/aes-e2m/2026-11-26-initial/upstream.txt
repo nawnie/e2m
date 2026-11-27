@@ -1,0 +1,150 @@
+........................................................................ [ 27%]
+............................F.............sssssssssssssssssssssssssssss. [ 54%]
+...F.....F.............F..........F.............................ssssssss [ 82%]
+sssssssssssss.......F.........................                           [100%]
+=================================== FAILURES ===================================
+__________ test_heldout_covers_both_benchmarks_and_stays_out_of_train __________
+
+    def test_heldout_covers_both_benchmarks_and_stays_out_of_train():
+        tasks = load_jsonl(HELDOUT)
+        assert len(tasks) >= 60
+        raw = [json.loads(line) for line in HELDOUT.read_text(encoding="utf-8").splitlines() if line.strip()]
+        sources = {row["source"].split("/")[0] for row in raw}
+        assert "HumanEval" in sources and "MBPP" in sources
+        ids = [t.id for t in tasks]
+        assert len(ids) == len(set(ids))
+        for task in tasks:
+            assert task.spec.strip()
+            assert task.signature.strip()
+            assert task.reference_c.strip()
+            assert task.tests
+>       names, bodies = load_scaled_index(SCALED)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_heldout.py:27:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+e2m/heldout/near_dup.py:23: in load_scaled_index
+    with path.open(encoding="utf-8") as fh:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = PosixPath('<REPO>/tasks/scaled.jsonl')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<REPO>/tasks/scaled.jsonl'
+
+<PYTHON_RUNTIME>/lib/python3.12/pathlib.py:1013: FileNotFoundError
+________________________ test_gpu_hours_and_budget_gate ________________________
+
+tmp_path = PosixPath('<PYTEST_TMP>/pytest-0/test_gpu_hours_and_budget_gate0')
+
+    def test_gpu_hours_and_budget_gate(tmp_path: Path):
+        path = tmp_path / "gpu_hours.jsonl"
+        path.write_text(
+            json.dumps({"name": "x", "seconds": 60 * 3600, "ok": True}) + "\n",
+            encoding="utf-8",
+        )
+        assert abs(gpu_hours_used(path) - 60.0) < 1e-6
+        assert not remaining_ok(need_h=0.5, hours_path=path, check_lock=False)
+        path.write_text(
+            json.dumps({"name": "x", "seconds": 10 * 3600, "ok": True}) + "\n",
+            encoding="utf-8",
+        )
+>       assert remaining_ok(need_h=1.0, hours_path=path, check_lock=False)
+E       AssertionError: assert False
+E        +  where False = remaining_ok(need_h=1.0, hours_path=PosixPath('<PYTEST_TMP>/pytest-0/test_gpu_hours_and_budget_gate0/gpu_hours.jsonl'), check_lock=False)
+
+tests/test_round2.py:42: AssertionError
+----------------------------- Captured stdout call -----------------------------
+deadline reached
+deadline reached
+______________________ test_remaining_after_round2_hours _______________________
+
+tmp_path = PosixPath('<PYTEST_TMP>/pytest-0/test_remaining_after_round2_ho0')
+
+    def test_remaining_after_round2_hours(tmp_path: Path):
+        src = (Path(__file__).resolve().parents[1] / "results/round2/gpu_hours.jsonl")
+        path = tmp_path / "gpu_hours.jsonl"
+        path.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+        used = gpu_hours_used(path)
+        assert abs(used - 23.3488) < 0.01
+>       assert remaining_ok(need_h=10.0, hours_path=path, check_lock=False)
+E       AssertionError: assert False
+E        +  where False = remaining_ok(need_h=10.0, hours_path=PosixPath('<PYTEST_TMP>/pytest-0/test_remaining_after_round2_ho0/gpu_hours.jsonl'), check_lock=False)
+
+tests/test_round2.py:139: AssertionError
+----------------------------- Captured stdout call -----------------------------
+deadline reached
+_________________________ test_dry_run_plans_a_then_b __________________________
+
+tmp_path = PosixPath('<PYTEST_TMP>/pytest-0/test_dry_run_plans_a_then_b0')
+
+    def test_dry_run_plans_a_then_b(tmp_path: Path):
+        from e2m.loop.round3 import main as round3_main
+
+        code = round3_main(["--dry-run", "--out", str(tmp_path / "pipe")])
+>       assert code == 0
+E       assert 1 == 0
+
+tests/test_round3.py:228: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<REPO>/e2m/loop/round3.py", line 1020, in main
+    f"lock={LOCK_PATH.read_text(encoding='utf-8').strip()}",
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_RUNTIME>/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_RUNTIME>/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<USER_HOME>/gpu.lock'
+____________________ test_acquire_gpu_lock_overwrites_stale ____________________
+
+tmp_path = PosixPath('<PYTEST_TMP>/pytest-0/test_acquire_gpu_lock_overwrit0')
+
+    def test_acquire_gpu_lock_overwrites_stale(tmp_path: Path):
+        lock = tmp_path / "gpu.lock"
+        lock.write_text("e2m 1 2020-01-01 stale\n", encoding="utf-8")
+>       assert not pid_alive(1)
+E       assert not True
+E        +  where True = pid_alive(1)
+
+tests/test_round4.py:186: AssertionError
+___________________________ test_heldout_distinctive ___________________________
+
+    def test_heldout_distinctive():
+>       assert is_heldout_name("has_close_elements") is True
+E       AssertionError: assert False is True
+E        +  where False = is_heldout_name('has_close_elements')
+
+tests/test_scale.py:35: AssertionError
+=============================== warnings summary ===============================
+tests/test_fuzz.py: 10 warnings
+  <PYTHON_RUNTIME>/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=6) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/test_sandbox.py::test_write_exit_program
+tests/test_sandbox.py::test_syscall_not_on_allowlist_is_killed
+  <REPO>/e2m/harness/sandbox.py:146: DeprecationWarning: This process (pid=6) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_heldout.py::test_heldout_covers_both_benchmarks_and_stays_out_of_train
+FAILED tests/test_round2.py::test_gpu_hours_and_budget_gate - AssertionError:...
+FAILED tests/test_round2.py::test_remaining_after_round2_hours - AssertionErr...
+FAILED tests/test_round3.py::test_dry_run_plans_a_then_b - assert 1 == 0
+FAILED tests/test_round4.py::test_acquire_gpu_lock_overwrites_stale - assert ...
+FAILED tests/test_scale.py::test_heldout_distinctive - AssertionError: assert...
+6 failed, 206 passed, 50 skipped, 12 warnings in 38.35s

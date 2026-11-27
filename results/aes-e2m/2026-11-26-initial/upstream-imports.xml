@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="4" failures="0" skipped="0" tests="4" time="3.542" timestamp="2026-11-26T19:53:56.087896-06:00"><testcase classname="" name="tests.test_dpo" time="0.000"><error message="collection failure">ImportError while importing test module '&lt;REPO&gt;/tests/test_dpo.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+&lt;PYTHON_RUNTIME&gt;/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_dpo.py:11: in &lt;module&gt;
+    from e2m.train.dpo import blocked_task_ids, dpo_loss, load_pair_rows, pair_goal, pair_key, split_pairs
+e2m/train/dpo.py:24: in &lt;module&gt;
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+E   ModuleNotFoundError: No module named 'transformers'</error></testcase><testcase classname="" name="tests.test_round3" time="0.000"><error message="collection failure">ImportError while importing test module '&lt;REPO&gt;/tests/test_round3.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+&lt;PYTHON_RUNTIME&gt;/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_round3.py:20: in &lt;module&gt;
+    from e2m.train.dpo import collapse_task_ids, pair_goal, prepare_dpo2
+e2m/train/dpo.py:24: in &lt;module&gt;
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+E   ModuleNotFoundError: No module named 'transformers'</error></testcase><testcase classname="" name="tests.test_round4" time="0.000"><error message="collection failure">ImportError while importing test module '&lt;REPO&gt;/tests/test_round4.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+&lt;PYTHON_RUNTIME&gt;/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_round4.py:21: in &lt;module&gt;
+    from e2m.train.sft_lora import _target_text
+e2m/train/sft_lora.py:19: in &lt;module&gt;
+    from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainerCallback, TrainingArguments
+E   ModuleNotFoundError: No module named 'transformers'</error></testcase><testcase classname="" name="tests.test_round5" time="0.000"><error message="collection failure">ImportError while importing test module '&lt;REPO&gt;/tests/test_round5.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+&lt;PYTHON_RUNTIME&gt;/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_round5.py:29: in &lt;module&gt;
+    from e2m.train.sft_lora import _target_text
+e2m/train/sft_lora.py:19: in &lt;module&gt;
+    from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainerCallback, TrainingArguments
+E   ModuleNotFoundError: No module named 'transformers'</error></testcase></testsuite></testsuites>

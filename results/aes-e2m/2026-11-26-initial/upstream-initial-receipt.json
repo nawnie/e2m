@@ -1,0 +1,14 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "tests",
+    "--ignore=tests/aes_e2m",
+    "--junitxml=results/aes-e2m/2026-11-26-initial/upstream-initial.xml"
+  ],
+  "started_utc": "2026-11-27T01:53:04.308011+00:00",
+  "elapsed_s": 1.824025579000022,
+  "exit_code": 2,
+  "interpretation": "Original upstream test collection in fresh CPU harness environment; dependencies and missing modules recorded separately."
+}

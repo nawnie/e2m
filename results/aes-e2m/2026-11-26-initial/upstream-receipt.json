@@ -1,0 +1,14 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "tests",
+    "--ignore=tests/aes_e2m",
+    "--junitxml=results/aes-e2m/2026-11-26-initial/upstream.xml"
+  ],
+  "started_utc": "2026-11-27T01:56:39.353965+00:00",
+  "elapsed_s": 40.40017998099995,
+  "exit_code": 1,
+  "interpretation": "Original upstream tests; CPU PyTorch and import dependencies installed; new AES tests excluded. No upstream code or test changes."
+}

@@ -1,0 +1,1 @@
+{"output": "results/aes-e2m/2026-11-26-initial/deadline-demo.json", "ok": true, "checks": {"interrupted_upstream_accepts_60": true, "interrupted_aes_inconclusive": true, "complete_run_finds_mismatch_at_61": true, "identity_control_completes_100": true, "reference_skip_arm_consumes_100": true, "reference_skip_arm_is_inconclusive": true}}

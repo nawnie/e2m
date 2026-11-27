@@ -1,0 +1,77 @@
+{
+  "normalization": "Replace absolute workspace/runtime/home/temp paths with placeholders; remove XML hostname; trim trailing display whitespace and extra final blank lines. Preserve numerical results and diagnostics.",
+  "files": [
+    {
+      "file": "aes.txt",
+      "original_sha256": "666988603465c93b79c7f2620f5f22d1a2a45d9cbcbc2a8022b8eafb14ec04d2",
+      "published_sha256": "666988603465c93b79c7f2620f5f22d1a2a45d9cbcbc2a8022b8eafb14ec04d2",
+      "changed": false
+    },
+    {
+      "file": "aes.xml",
+      "original_sha256": "8367f6acb15b2cc18713a2619556bc7b455ab1ea71e72e58772b3efc9e28558a",
+      "published_sha256": "13418275d8a5bd16faff3b5627f7cc8078ee4a00e30dcd718cfba622884d6970",
+      "changed": true
+    },
+    {
+      "file": "deadline-demo.txt",
+      "original_sha256": "cc02a8dbf3f932ec51e1b9996c1b33598eeaf0ba68b31fe3572b8a8fbf00344e",
+      "published_sha256": "cc02a8dbf3f932ec51e1b9996c1b33598eeaf0ba68b31fe3572b8a8fbf00344e",
+      "changed": false
+    },
+    {
+      "file": "environment.txt",
+      "original_sha256": "dbaaaac3512a6fef472b11b65155dcffa5e9a0246053fcafb1e3bbdfa39a9fdd",
+      "published_sha256": "dbaaaac3512a6fef472b11b65155dcffa5e9a0246053fcafb1e3bbdfa39a9fdd",
+      "changed": false
+    },
+    {
+      "file": "starter-score.md",
+      "original_sha256": "d79145123eb7c272182669754cea80cdd46eb4a463ed29989bf6ed53cc444700",
+      "published_sha256": "309ac5fb516c5e540e59dbe3f27d6dd189913fe2205a043c1e808c05bed53e05",
+      "changed": true
+    },
+    {
+      "file": "starter-score.txt",
+      "original_sha256": "d79145123eb7c272182669754cea80cdd46eb4a463ed29989bf6ed53cc444700",
+      "published_sha256": "309ac5fb516c5e540e59dbe3f27d6dd189913fe2205a043c1e808c05bed53e05",
+      "changed": true
+    },
+    {
+      "file": "upstream-imports.txt",
+      "original_sha256": "f5d057df19a6e5be744b125b1c7274b3ffe2a563297c21a13906397214cb0f29",
+      "published_sha256": "b6911f7dacc2befed7937146db06a8d5433ab805a104e2e743127ee92ce7cd2d",
+      "changed": true
+    },
+    {
+      "file": "upstream-imports.xml",
+      "original_sha256": "1228c1df4d4bf839bbcaebaf02ad6f6ff3cf9f02b2437c4b8d9f0738424e353f",
+      "published_sha256": "83c4b0c5fa312bccccbbb59985a06b2fcf3167e9a08707666f66bc1bc0ba7dc0",
+      "changed": true
+    },
+    {
+      "file": "upstream-initial.txt",
+      "original_sha256": "7a64cbc366f59486613d0e8303d68f43eaa951365a60a1b7ff895e51ea420a8c",
+      "published_sha256": "1afecce910e7a712291e3354cd7d67efed2efb64bb993764739263dad2e80f65",
+      "changed": true
+    },
+    {
+      "file": "upstream-initial.xml",
+      "original_sha256": "4eb0d4e2e50e05e69f474d982287c1f1c1cd34eac682b2e851bddc8a694d152f",
+      "published_sha256": "6c1d3a9207df40eab9e1bdd24cb81f1c5b32450acbf58974656c4e5b1ab56115",
+      "changed": true
+    },
+    {
+      "file": "upstream.txt",
+      "original_sha256": "2a6f57b0e5a8d0ada3e4e7b4851bf1a646e8b41f8fb72d9b9465564db9707ab8",
+      "published_sha256": "501ffd1227ca059eb9d486ce998b0420228d8e80b68d165aac01bac3e9181713",
+      "changed": true
+    },
+    {
+      "file": "upstream.xml",
+      "original_sha256": "151127303cd206eb06c92e75092430716f20fd4f2327439d2d54995276d8835d",
+      "published_sha256": "f5e12f29922d9e0bed4e19634c31a27cc1679d4dcaf9d8da4027e255c1750d85",
+      "changed": true
+    }
+  ]
+}

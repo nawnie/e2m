@@ -1,0 +1,91 @@
+
+==================================== ERRORS ====================================
+______________________ ERROR collecting tests/test_dpo.py ______________________
+ImportError while importing test module '<REPO>/tests/test_dpo.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_RUNTIME>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_dpo.py:8: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+_________________ ERROR collecting tests/test_eval_summary.py __________________
+ImportError while importing test module '<REPO>/tests/test_eval_summary.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_RUNTIME>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_eval_summary.py:6: in <module>
+    from e2m.train.eval_generate import summarize
+e2m/train/eval_generate.py:16: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+____________________ ERROR collecting tests/test_round2.py _____________________
+ImportError while importing test module '<REPO>/tests/test_round2.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_RUNTIME>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_round2.py:8: in <module>
+    from e2m.loop.round2 import (
+e2m/loop/round2.py:38: in <module>
+    from e2m.train.eval_generate import summarize as summarize_eval
+e2m/train/eval_generate.py:16: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+____________________ ERROR collecting tests/test_round3.py _____________________
+ImportError while importing test module '<REPO>/tests/test_round3.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_RUNTIME>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_round3.py:9: in <module>
+    from e2m.loop.round3 import (
+e2m/loop/round3.py:34: in <module>
+    from e2m.loop.round2 import (
+e2m/loop/round2.py:38: in <module>
+    from e2m.train.eval_generate import summarize as summarize_eval
+e2m/train/eval_generate.py:16: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+____________________ ERROR collecting tests/test_round4.py _____________________
+ImportError while importing test module '<REPO>/tests/test_round4.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_RUNTIME>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_round4.py:9: in <module>
+    from e2m.loop.round4 import (
+e2m/loop/round4.py:34: in <module>
+    from e2m.loop.round2 import (
+e2m/loop/round2.py:38: in <module>
+    from e2m.train.eval_generate import summarize as summarize_eval
+e2m/train/eval_generate.py:16: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+____________________ ERROR collecting tests/test_round5.py _____________________
+ImportError while importing test module '<REPO>/tests/test_round5.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_RUNTIME>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_round5.py:29: in <module>
+    from e2m.train.sft_lora import _target_text
+e2m/train/sft_lora.py:17: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+=========================== short test summary info ============================
+ERROR tests/test_dpo.py
+ERROR tests/test_eval_summary.py
+ERROR tests/test_round2.py
+ERROR tests/test_round3.py
+ERROR tests/test_round4.py
+ERROR tests/test_round5.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+6 errors in 1.13s

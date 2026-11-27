@@ -1,0 +1,12 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "research.aes_e2m.environment",
+    "--output",
+    "results/aes-e2m/2026-11-26-initial/environment.json"
+  ],
+  "started_utc": "2026-11-27T01:58:07.152261+00:00",
+  "elapsed_s": 0.21491372399987085,
+  "exit_code": 0
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "research.aes_e2m.deadline_demo",
+    "--output",
+    "results/aes-e2m/2026-11-26-initial/deadline-demo.json"
+  ],
+  "started_utc": "2026-11-27T01:58:06.235601+00:00",
+  "elapsed_s": 0.9162635699999555,
+  "exit_code": 0
+}

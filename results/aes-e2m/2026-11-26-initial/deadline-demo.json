@@ -1,0 +1,469 @@
+{
+  "backend": "unicorn",
+  "baseline_commit": "e41b43e602b21331789afb9b8ed19a7d1f6fe3ce",
+  "checks": {
+    "complete_run_finds_mismatch_at_61": true,
+    "identity_control_completes_100": true,
+    "interrupted_aes_inconclusive": true,
+    "interrupted_upstream_accepts_60": true,
+    "reference_skip_arm_consumes_100": true,
+    "reference_skip_arm_is_inconclusive": true
+  },
+  "evidence_class": "executed_diagnostic_with_injected_deadline_in_one_arm",
+  "experiment": "AES-E2M-003 mechanism diagnostic, phase 0",
+  "fixture": {
+    "input_sha256": "b706f01ca74fc0255f882cd592c0ce09b64b97c2b66bf5d4a5865f2630dae822",
+    "inputs": [
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "partial_reference_hex": "4885ff750331c0c30f0b",
+    "partial_reference_sha256": "b7b26e3243591d3dea5012f514110d065c528ee9c1939262991b34b7d46fafa9",
+    "reference_hex": "4889f8c3",
+    "reference_sha256": "f84e915a39a42129d4d8c8f1c771b4a320ba7b1ab0c17754721be4ff7b835a21",
+    "signature": "int64_t f(int64_t x)",
+    "wrong_candidate_hex": "31c0c3",
+    "wrong_candidate_sha256": "251447ee91a9067dcd6ab96703133f617565974cd6c4819021760c4688c91abf"
+  },
+  "limitations": [
+    "The first arm injects clock readings; it is not a natural timeout rate or a speed measurement.",
+    "All inputs are designed original tests, so v2 mutation-family quality is not evaluated.",
+    "This isolates diff_check. Round 7's earlier full fixed-test gate would reject this particular fixture before differential checking; no end-to-end Round 7 bypass is demonstrated.",
+    "The partial reference intentionally fails for x=1; those inputs do not establish a candidate mismatch.",
+    "The adapter changes verdict accounting only, not the upstream execution or generation policy.",
+    "No Kairo model, adaptive policy, held-out efficacy study, or training run was executed."
+  ],
+  "observations": {
+    "injected_deadline_wrong_candidate": {
+      "attempt_budget_complete": false,
+      "attempted": 60,
+      "profile": {
+        "attempts": 100,
+        "case_timeout_s": 0.3,
+        "families": "v2",
+        "instruction_limit": 100,
+        "min_valid": 100,
+        "name": "aes-diagnostic-v2-strict-100",
+        "seed": 0,
+        "time_budget_s": 1.0
+      },
+      "reason": "attempt_budget_incomplete",
+      "reference_skipped": 0,
+      "reference_valid_comparisons": 60,
+      "schema_version": 1,
+      "scope": "Finite generated-input evidence; not a proof of equivalence.",
+      "upstream": {
+        "counterexample": null,
+        "detail": "",
+        "insn_cand": 120,
+        "insn_ref": 120,
+        "n_cases": 60,
+        "n_skipped": 0,
+        "notes": [
+          "time budget 1s reached after 60 inputs"
+        ],
+        "ok": true
+      },
+      "verdict": "inconclusive"
+    },
+    "real_clock_correct_candidate": {
+      "attempt_budget_complete": true,
+      "attempted": 100,
+      "profile": {
+        "attempts": 100,
+        "case_timeout_s": 0.3,
+        "families": "v2",
+        "instruction_limit": 100,
+        "min_valid": 100,
+        "name": "aes-diagnostic-v2-strict-100-real-clock",
+        "seed": 0,
+        "time_budget_s": 30.0
+      },
+      "reason": "declared_budget_completed_without_counterexample",
+      "reference_skipped": 0,
+      "reference_valid_comparisons": 100,
+      "schema_version": 1,
+      "scope": "Finite generated-input evidence; not a proof of equivalence.",
+      "upstream": {
+        "counterexample": null,
+        "detail": "",
+        "insn_cand": 200,
+        "insn_ref": 200,
+        "n_cases": 100,
+        "n_skipped": 0,
+        "notes": [],
+        "ok": true
+      },
+      "verdict": "pass_bounded"
+    },
+    "real_clock_reference_skips": {
+      "attempt_budget_complete": true,
+      "attempted": 100,
+      "profile": {
+        "attempts": 100,
+        "case_timeout_s": 0.3,
+        "families": "v2",
+        "instruction_limit": 100,
+        "min_valid": 100,
+        "name": "aes-diagnostic-v2-strict-100-real-clock",
+        "seed": 0,
+        "time_budget_s": 30.0
+      },
+      "reason": "valid_comparison_budget_incomplete",
+      "reference_skipped": 40,
+      "reference_valid_comparisons": 60,
+      "schema_version": 1,
+      "scope": "Finite generated-input evidence; not a proof of equivalence.",
+      "upstream": {
+        "counterexample": null,
+        "detail": "",
+        "insn_cand": 120,
+        "insn_ref": 240,
+        "n_cases": 60,
+        "n_skipped": 40,
+        "notes": [],
+        "ok": true
+      },
+      "verdict": "inconclusive"
+    },
+    "real_clock_wrong_candidate": {
+      "attempt_budget_complete": false,
+      "attempted": 61,
+      "profile": {
+        "attempts": 100,
+        "case_timeout_s": 0.3,
+        "families": "v2",
+        "instruction_limit": 100,
+        "min_valid": 100,
+        "name": "aes-diagnostic-v2-strict-100-real-clock",
+        "seed": 0,
+        "time_budget_s": 30.0
+      },
+      "reason": "counterexample_or_candidate_execution_failure",
+      "reference_skipped": 0,
+      "reference_valid_comparisons": 61,
+      "schema_version": 1,
+      "scope": "Finite generated-input evidence; not a proof of equivalence.",
+      "upstream": {
+        "counterexample": {
+          "args": [
+            1
+          ],
+          "cand_buffers": {},
+          "cand_return": 0,
+          "cand_status": "ok",
+          "ref_buffers": {},
+          "ref_return": 1
+        },
+        "detail": "mismatch: ref ret=1 cand ret=0 cand status=ok",
+        "insn_cand": 122,
+        "insn_ref": 122,
+        "n_cases": 61,
+        "n_skipped": 0,
+        "notes": [],
+        "ok": false
+      },
+      "verdict": "rejected"
+    }
+  },
+  "ok": true,
+  "schema_version": 1
+}
